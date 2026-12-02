@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Filip Tetec — Visual Design &amp; Photography | Amfie Media</title>
   <meta name="description" content="Digital business card for Filip Tetec — Visual Design & Photography." />
-  <meta name="theme-color" content="#161616" />
+  <meta name="theme-color" content="#0e0e0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
@@ -19,8 +19,7 @@
 
   <style>
     :root {
-      --bg-dark: #161616;
-      --bg-radial: #232323;
+      --bg-base: #0e0e0e;
       --card-black: #090909;
       --card-white: #f5f5f5;
       --text-dark: #141414;
@@ -41,7 +40,13 @@
       width: 100%;
       min-height: 100dvh;
       height: 100dvh;
-      background: radial-gradient(circle at 50% 42%, var(--bg-radial) 0%, var(--bg-dark) 78%);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.08) 0%, rgba(14, 14, 14, 0.94) 68%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      background-position: center center;
       color: #ffffff;
       font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
@@ -58,7 +63,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 0;
     }
@@ -135,8 +140,8 @@
       transform-style: preserve-3d;
       overflow: hidden;
       box-shadow:
-        0 26px 50px -12px rgba(0, 0, 0, 0.82),
-        0 0 0 1px rgba(255, 255, 255, 0.09);
+        0 28px 55px -12px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
       transition: visibility 0.15s ease;
     }
 
@@ -328,7 +333,7 @@
       justify-content: center;
       gap: 10px;
       box-shadow:
-        0 12px 30px -6px rgba(0, 0, 0, 0.75),
+        0 12px 30px -6px rgba(0, 0, 0, 0.8),
         0 0 0 1px rgba(255, 255, 255, 0.12),
         inset 0 1px 0 rgba(255, 255, 255, 1);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
