@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Filip Tetec — Amfie Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Zamijenite 'none' s url('/assets/vasa-pozadina.webp') kada budete spremni */
+      --custom-bg-image: none;
+      --card-width: min(88vw, 380px);
+      --card-height: calc(var(--card-width) * 1.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #050505;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #050505;
+      background-image: 
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 32%, rgba(5, 5, 5, 0.96) 72%),
+        var(--custom-bg-image);
+      background-size: cover;
+      background-position: center;
+      perspective: 1400px;
+      padding: 20px;
+    }
+
+    .card-shadow {
+      position: absolute;
+      width: calc(var(--card-width) * 0.85);
+      height: 28px;
+      bottom: calc(50% - (var(--card-height) / 2) - 24px);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      transform: translateY(-20px);
+      z-index: 1;
+    }
+
+    .card-wrapper {
+      position: relative;
+      width: var(--card-width);
+      height: var(--card-height);
+      transform-style: preserve-3d;
+      touch-action: none;
+      cursor: grab;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .card-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, #151517 0%, #0b0b0c 55%, #070708 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .card-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.01) 45%,
+        transparent 75%
+      );
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 20px;
+      opacity: 0.95;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f5f5f7;
+      text-align: center;
+    }
+
+    .brand-subtitle {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #7c7c82;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background-color: #f3efe6;
+      color: #181715;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 24px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(24, 23, 21, 0.12),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.42;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+    }
+
+    .paper-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header-block {
+      border-bottom: 1px solid rgba(24, 23, 21, 0.16);
+      padding-bottom: 14px;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #141312;
+      line-height: 1.1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .person-role {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #57534e;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 14px 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #1c1917;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 8px;
+      margin: 0 -8px;
+      border-radius: 8px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .contact-item:hover, .contact-item:active {
+      background-color: rgba(24, 23, 21, 0.06);
+    }
+
+    .contact-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: #44403c;
+    }
+
+    .contact-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-meta {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #78716c;
+      font-weight: 600;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(24, 23, 21, 0.16);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: #181715;
+      color: #f3efe6;
+      border: 1px solid #181715;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      background-color: #292724;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #181715;
+      border: 1px solid rgba(24, 23, 21, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(24, 23, 21, 0.06);
+    }
+
+    .interaction-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 24, 27, 0.95);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="card-wrapper" id="card">
+      <!-- PREDNJA STRANA: GLATKA MAT CRNA -->
+      <section class="card-face card-front">
+        <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,12 86,82 14,82" stroke="#F5F5F7" stroke-width="2.2"/>
+          <line x1="32" y1="58" x2="68" y2="58" stroke="#F5F5F7" stroke-width="2.2"/>
+          <circle cx="50" cy="42" r="3.5" fill="#F5F5F7"/>
+        </svg>
+        <h1 class="brand-title">Amfie Media</h1>
+        <p class="brand-subtitle">Fotografija &amp; Dizajn</p>
+      </section>
+
+      <!-- STRAŽNJA STRANA: TEKSTURIRANI DEBELI PAPIR -->
+      <section class="card-face card-back">
+        <div class="paper-texture"></div>
+        <div class="paper-content">
+          <div class="header-block">
+            <h2 class="person-name">Filip Tetec</h2>
+            <p class="person-role">Grafički dizajner &bull; Fotograf</p>
+          </div>
+
+          <div class="contact-list">
+            <!-- Telefon -->
+            <a href="tel:+385910000000" class="contact-item" data-interactive>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div class="contact-label">
+                <span class="contact-meta">Telefon</span>
+                <span>+385 91 000 0000</span>
+              </div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/385910000000" target="_blank" rel="noopener" class="contact-item" data-interactive>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <div class="contact-label">
+                <span class="contact-meta">WhatsApp</span>
+                <span>Pošalji poruku</span>
+              </div>
+            </a>
+
+            <!-- E-pošta -->
+            <a href="mailto:filip@amfiemedia.com" class="contact-item" data-interactive>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <div class="contact-label">
+                <span class="contact-meta">E-pošta</span>
+                <span>filip@amfiemedia.com</span>
+              </div>
+            </a>
+
+            <!-- Web stranica -->
+            <a href="https://www.amfiemedia.com" target="_blank" rel="noopener" class="contact-item" data-interactive>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <div class="contact-label">
+                <span class="contact-meta">Portfolio</span>
+                <span>www.amfiemedia.com</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="action-group">
+            <button type="button" class="btn btn-primary" id="saveContactBtn" data-interactive>
+              Spremi kontakt
+            </button>
+            <button type="button" class="btn btn-secondary" id="saveNotesBtn" data-interactive>
+              Spremi u bilješke
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="card-shadow" id="cardShadow"></div>
+    <p class="interaction-hint">Povuci za rotaciju &bull; Dodirni za okretanje</p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONTACT_DATA = {
+      firstName: 'Filip',
+      lastName: 'Tetec',
+      org: 'Amfie Media',
+      title: 'Grafički dizajner i fotograf',
+      phone: '+385910000000',
+      email: 'filip@amfiemedia.com',
+      website: 'https://www.amfiemedia.com'
+    };
+
+    const card = document.getElementById('card');
+    const cardShadow = document.getElementById('cardShadow');
+    const toast = document.getElementById('toast');
+
+    let isFlipped = false;
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0;
+    let startY = 0;
+
+    let baseRotateY = 0;
+    let currentRotateX = 0;
+    let currentRotateY = 0;
+    let targetRotateX = 0;
+    let targetRotateY = 0;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function animate() {
+      currentRotateX += (targetRotateX - currentRotateX) * 0.14;
+      currentRotateY += (targetRotateY - currentRotateY) * 0.14;
+
+      card.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg)`;
+
+      const shadowShiftX = Math.sin((currentRotateY * Math.PI) / 180) * -18;
+      cardShadow.style.transform = `translateX(${shadowShiftX.toFixed(1)}px) translateY(-20px)`;
+
+      const glareX = 50 + (currentRotateY % 360) * 0.8;
+      const glareY = 35 - currentRotateX * 1.2;
+      card.style.setProperty('--glare-x', `${glareX}%`);
+      card.style.setProperty('--glare-y', `${glareY}%`);
+
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    card.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('[data-interactive]')) return;
+
+      isDragging = true;
+      hasMoved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      card.setPointerCapture(e.pointerId);
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+
+      const deltaX = e.clientX - startX;
+      const deltaY = e.clientY - startY;
+
+      if (Math.hypot(deltaX, deltaY) > 6) {
+        hasMoved = true;
+      }
+
+      targetRotateY = baseRotateY + deltaX * 0.55;
+      targetRotateX = Math.max(-28, Math.min(28, -deltaY * 0.35));
+    });
+
+    function endInteraction(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      if (card.hasPointerCapture(e.pointerId)) {
+        card.releasePointerCapture(e.pointerId);
+      }
+
+      if (!hasMoved) {
+        isFlipped = !isFlipped;
+        baseRotateY = isFlipped ? 180 : 0;
+        targetRotateY = baseRotateY;
+        targetRotateX = 0;
+      } else {
+        const normalized = ((targetRotateY % 360) + 360) % 360;
+        isFlipped = normalized > 90 && normalized < 270;
+        const nearestMultiple = Math.round(targetRotateY / 180) * 180;
+        baseRotateY = nearestMultiple;
+        targetRotateY = baseRotateY;
+        targetRotateX = 0;
+      }
+    }
+
+    card.addEventListener('pointerup', endInteraction);
+    card.addEventListener('pointercancel', endInteraction);
+
+    document.getElementById('saveContactBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `N:${CONTACT_DATA.lastName};${CONTACT_DATA.firstName};;;`,
+        `FN:${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName}`,
+        `ORG:${CONTACT_DATA.org}`,
+        `TITLE:${CONTACT_DATA.title}`,
+        `TEL;TYPE=CELL,VOICE:${CONTACT_DATA.phone}`,
+        `EMAIL;TYPE=PREF,INTERNET:${CONTACT_DATA.email}`,
+        `URL:${CONTACT_DATA.website}`,
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${CONTACT_DATA.firstName}_${CONTACT_DATA.lastName}_AmfieMedia.vcf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Kontakt je preuzet');
+    });
+
+    document.getElementById('saveNotesBtn').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const noteText = [
+        `${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName} — ${CONTACT_DATA.org}`,
+        `${CONTACT_DATA.title}`,
+        `Telefon: ${CONTACT_DATA.phone}`,
+        `E-pošta: ${CONTACT_DATA.email}`,
+        `Web: ${CONTACT_DATA.website}`
+      ].join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName} — Amfie Media`,
+            text: noteText
+          });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(noteText);
+        showToast('Podaci kopirani — zalijepite u aplikaciju Bilješke');
+      } catch {
+        showToast('Automatsko kopiranje nije uspjelo');
+      }
+    });
+  </script>
+</body>
+</html>
