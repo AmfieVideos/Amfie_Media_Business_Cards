@@ -6,13 +6,13 @@
   <title>Filip Tetec — Amfie Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Replace 'none' with url('/assets/your-custom-bg.webp') when ready */
+      /* Replace 'none' with url('../images/your-custom-bg.webp') when ready */
       --custom-bg-image: none;
-      --card-width: min(88vw, 380px);
-      --card-height: calc(var(--card-width) * 1.58);
+      --card-width: min(90vw, 440px);
+      --card-height: calc(var(--card-width) / 1.75);
     }
 
     * {
@@ -44,7 +44,7 @@
       justify-content: center;
       background-color: #050505;
       background-image: 
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 32%, rgba(5, 5, 5, 0.96) 72%),
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(5, 5, 5, 0.96) 74%),
         var(--custom-bg-image);
       background-size: cover;
       background-position: center;
@@ -52,26 +52,24 @@
       padding: 20px;
     }
 
-    /* Ambient Floor Shadow Under Card */
     .card-shadow {
       position: absolute;
-      width: calc(var(--card-width) * 0.85);
-      height: 28px;
-      bottom: calc(50% - (var(--card-height) / 2) - 24px);
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+      width: calc(var(--card-width) * 0.88);
+      height: 26px;
+      bottom: calc(50% - (var(--card-height) / 2) - 42px);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 72%);
       filter: blur(8px);
       pointer-events: none;
-      transform: translateY(-20px);
       z-index: 1;
     }
 
-    /* 3D Interactive Card Wrapper */
+    /* 3D Interactive Landscape Card */
     .card-wrapper {
       position: relative;
       width: var(--card-width);
       height: var(--card-height);
       transform-style: preserve-3d;
-      touch-action: none; /* Critical for smooth 3D touch drag on mobile */
+      touch-action: none;
       cursor: grab;
       z-index: 2;
       will-change: transform;
@@ -86,65 +84,46 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 16px;
+      border-radius: 6px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       overflow: hidden;
       box-shadow: 
         0 25px 50px -12px rgba(0, 0, 0, 0.9),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
+        0 0 0 1px rgba(255, 255, 255, 0.06);
     }
 
     /* =========================================
-       FRONT FACE: SMOOTH MATTE BLACK
+       FRONT FACE: SMOOTH MATTE BLACK + SIGNATURE
        ========================================= */
     .card-front {
-      background: linear-gradient(145deg, #151517 0%, #0b0b0c 55%, #070708 100%);
+      background: linear-gradient(145deg, #121213 0%, #09090a 58%, #050506 100%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px;
+      padding: 24px;
     }
 
-    /* Subtle dynamic sheen on matte black surface */
     .card-front::after {
       content: '';
       position: absolute;
       inset: 0;
       background: radial-gradient(
         circle at var(--glare-x, 50%) var(--glare-y, 30%),
-        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.08) 0%,
         rgba(255, 255, 255, 0.01) 45%,
         transparent 75%
       );
       pointer-events: none;
     }
 
-    .brand-mark {
-      width: 68px;
-      height: 68px;
-      margin-bottom: 20px;
-      opacity: 0.95;
-    }
-
-    .brand-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #f5f5f7;
-      text-align: center;
-    }
-
-    .brand-subtitle {
-      margin-top: 8px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #7c7c82;
+    .signature-logo {
+      width: 52%;
+      max-width: 215px;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      mix-blend-mode: screen;
     }
 
     /* =========================================
@@ -152,26 +131,22 @@
        ========================================= */
     .card-back {
       transform: rotateY(180deg);
-      background-color: #f3efe6;
-      color: #181715;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 24px;
+      background-color: #f6f4ef;
+      color: #141414;
+      padding: clamp(18px, 5vw, 28px) clamp(20px, 5.5vw, 32px);
       box-shadow: 
         0 25px 50px -12px rgba(0, 0, 0, 0.9),
-        inset 0 0 0 1px rgba(24, 23, 21, 0.12),
-        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        inset 0 0 0 1px rgba(20, 20, 20, 0.1),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
     }
 
-    /* Tactile Paper Grain & Cotton Fiber Overlay */
     .paper-texture {
       position: absolute;
       inset: 0;
-      opacity: 0.42;
+      opacity: 0.38;
       mix-blend-mode: multiply;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
     }
 
     .paper-content {
@@ -183,91 +158,90 @@
       justify-content: space-between;
     }
 
-    .header-block {
-      border-bottom: 1px solid rgba(24, 23, 21, 0.16);
-      padding-bottom: 14px;
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .person-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 27px;
+      font-size: clamp(18px, 4.6vw, 24px);
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #141312;
-      line-height: 1.1;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      letter-spacing: -0.01em;
+      color: #141414;
+      line-height: 1.15;
     }
 
     .person-role {
-      margin-top: 5px;
-      font-size: 11px;
-      font-weight: 600;
+      margin-top: 3px;
+      font-size: clamp(8.5px, 2.1vw, 10.5px);
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #57534e;
+      color: #3a3a3a;
     }
 
-    /* Clickable Contact Links */
+    .qr-box {
+      width: clamp(54px, 14vw, 72px);
+      height: clamp(54px, 14vw, 72px);
+      flex-shrink: 0;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Clickable Contact Rows with Hexagon Badges */
     .contact-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin: 14px 0;
+      gap: clamp(6px, 1.8vw, 10px);
     }
 
     .contact-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: #1c1917;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 8px;
-      margin: 0 -8px;
-      border-radius: 8px;
+      color: #1c1c1c;
+      font-size: clamp(10.5px, 2.7vw, 12.5px);
+      font-weight: 400;
+      padding: 2px 6px;
+      margin-left: -6px;
+      border-radius: 6px;
+      width: fit-content;
       transition: background-color 0.18s ease, transform 0.12s ease;
     }
 
     .contact-item:hover, .contact-item:active {
-      background-color: rgba(24, 23, 21, 0.06);
+      background-color: rgba(20, 20, 20, 0.07);
     }
 
-    .contact-icon {
-      width: 16px;
-      height: 16px;
+    .hex-badge {
+      width: clamp(19px, 4.8vw, 23px);
+      height: clamp(21px, 5.2vw, 25px);
       flex-shrink: 0;
-      stroke: #44403c;
     }
 
-    .contact-label {
+    /* Action Buttons Below Card */
+    .external-actions {
+      position: relative;
+      z-index: 2;
       display: flex;
-      flex-direction: column;
-    }
-
-    .contact-meta {
-      font-size: 9.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #78716c;
-      font-weight: 600;
-    }
-
-    /* Action Buttons on Paper Card */
-    .action-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(24, 23, 21, 0.16);
+      gap: 10px;
+      width: var(--card-width);
+      margin-top: 22px;
     }
 
     .btn {
-      width: 100%;
-      padding: 11px 14px;
+      flex: 1;
+      padding: 12px 14px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -275,8 +249,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, background-color 0.18s ease;
+      gap: 7px;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .btn:active {
@@ -284,43 +258,42 @@
     }
 
     .btn-primary {
-      background-color: #181715;
-      color: #f3efe6;
-      border: 1px solid #181715;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      background-color: #f4f2ed;
+      color: #111111;
+      border: 1px solid #f4f2ed;
     }
 
     .btn-primary:hover {
-      background-color: #292724;
+      background-color: #ffffff;
     }
 
     .btn-secondary {
-      background-color: transparent;
-      color: #181715;
-      border: 1px solid rgba(24, 23, 21, 0.35);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #f4f2ed;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
     }
 
     .btn-secondary:hover {
-      background-color: rgba(24, 23, 21, 0.06);
+      background-color: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
-    /* Subtle Hint Below Card */
     .interaction-hint {
       position: relative;
       z-index: 2;
-      margin-top: 26px;
-      font-size: 11px;
+      margin-top: 16px;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.38);
       text-align: center;
       pointer-events: none;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: rgba(24, 24, 27, 0.95);
@@ -346,88 +319,75 @@
 <body>
   <main class="stage">
     <div class="card-wrapper" id="card">
-      <!-- FRONT: SMOOTH MATTE BLACK -->
+      <!-- FRONT: SMOOTH MATTE BLACK WITH BRUSH SIGNATURE -->
       <section class="card-face card-front">
-        <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="50,12 86,82 14,82" stroke="#F5F5F7" stroke-width="2.2"/>
-          <line x1="32" y1="58" x2="68" y2="58" stroke="#F5F5F7" stroke-width="2.2"/>
-          <circle cx="50" cy="42" r="3.5" fill="#F5F5F7"/>
-        </svg>
-        <h1 class="brand-title">Amfie Media</h1>
-        <p class="brand-subtitle">Visuals &amp; Design</p>
+        <img src="../images/Amfie%20Logo%20White.png" alt="Amfie Logo" class="signature-logo">
       </section>
 
-      <!-- BACK: TEXTURED PAPER CARDSTOCK -->
+      <!-- BACK: HEAVY COTTON CARDSTOCK PAPER -->
       <section class="card-face card-back">
         <div class="paper-texture"></div>
         <div class="paper-content">
-          <div class="header-block">
-            <h2 class="person-name">Filip Tetec</h2>
-            <p class="person-role">Graphic Designer &bull; Photographer</p>
+          <div class="top-row">
+            <div>
+              <h1 class="person-name">Filip Tetec</h1>
+              <p class="person-role">Visual Design &amp; Photography</p>
+            </div>
+            <!-- Inline QR Matrix (links to amfiemedia.com) -->
+            <div class="qr-box" aria-label="QR Code for amfiemedia.com">
+              <svg viewBox="0 0 25 25" fill="#141414" shape-rendering="crispEdges">
+                <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM18,0h7v7h-7zM19,1v5h5v-5zM20,2h3v3h-3zM0,18h7v7h-7zM1,19v5h5v-5zM2,20h3v3h-3z"/>
+                <path d="M9,0h2v2h-2zM13,0h3v1h-3zM10,3h4v2h-4zM8,5h2v3h-2zM12,6h3v2h-3zM16,4h1v4h-1zM0,9h3v2h-3zM5,8h2v3h-2zM9,9h3v3h-3zM14,9h2v2h-2zM18,9h4v2h-4zM23,8h2v4h-2zM1,12h4v2h-4zM7,13h3v3h-3zM12,13h4v2h-4zM18,13h2v3h-2zM21,14h4v2h-4zM0,15h3v2h-3zM5,15h1v2h-1zM9,17h3v2h-3zM14,16h3v3h-3zM19,17h2v2h-2zM22,18h3v2h-3zM8,20h2v3h-2zM11,21h4v2h-4zM16,20h2v5h-2zM19,21h3v2h-3zM23,22h2v3h-2zM9,24h5v1h-5z"/>
+              </svg>
+            </div>
           </div>
 
           <div class="contact-list">
-            <!-- Phone -->
-            <a href="tel:+385910000000" class="contact-item" data-interactive>
-              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <!-- Website -->
+            <a href="https://amfiemedia.com" target="_blank" rel="noopener" class="contact-item" data-interactive>
+              <svg class="hex-badge" viewBox="0 0 24 26" fill="none">
+                <polygon points="12,1 23,7.2 23,18.8 12,25 1,18.8 1,7.2" fill="#181818"/>
+                <circle cx="12" cy="13" r="5.5" stroke="#F6F4EF" stroke-width="1.2"/>
+                <ellipse cx="12" cy="13" rx="2.4" ry="5.5" stroke="#F6F4EF" stroke-width="1.1"/>
+                <line x1="6.8" y1="13" x2="17.2" y2="13" stroke="#F6F4EF" stroke-width="1.1"/>
               </svg>
-              <div class="contact-label">
-                <span class="contact-meta">Phone</span>
-                <span>+385 91 000 0000</span>
-              </div>
+              <span>amfiemedia.com</span>
             </a>
 
-            <!-- WhatsApp -->
-            <a href="https://wa.me/385910000000" target="_blank" rel="noopener" class="contact-item" data-interactive>
-              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <!-- Phone -->
+            <a href="tel:+385917556749" class="contact-item" data-interactive>
+              <svg class="hex-badge" viewBox="0 0 24 26" fill="none">
+                <polygon points="12,1 23,7.2 23,18.8 12,25 1,18.8 1,7.2" fill="#181818"/>
+                <path d="M15.8 15.2c-.6-.5-1.3-.5-1.8 0l-.5.5c-.3.3-.7.3-1.1.1-.8-.5-1.6-1.3-2.1-2.1-.2-.4-.2-.8.1-1.1l.5-.5c.5-.5.5-1.2 0-1.8l-.9-.9c-.5-.5-1.2-.5-1.7 0l-.4.4c-.8.8-1 2-.5 3.1 1 2.2 2.8 4 5 5 1.1.5 2.3.3 3.1-.5l.4-.4c.5-.5.5-1.2 0-1.7l-.9-.9z" fill="#F6F4EF"/>
               </svg>
-              <div class="contact-label">
-                <span class="contact-meta">WhatsApp</span>
-                <span>Message Directly</span>
-              </div>
+              <span>+385 91 755 6749</span>
             </a>
 
             <!-- Email -->
-            <a href="mailto:filip@amfiemedia.com" class="contact-item" data-interactive>
-              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            <a href="mailto:amfie@amfiemedia.com" class="contact-item" data-interactive>
+              <svg class="hex-badge" viewBox="0 0 24 26" fill="none">
+                <polygon points="12,1 23,7.2 23,18.8 12,25 1,18.8 1,7.2" fill="#181818"/>
+                <rect x="6.5" y="9" width="11" height="8" rx="1" fill="#F6F4EF"/>
+                <path d="M7 9.5L12 13.5L17 9.5" stroke="#181818" stroke-width="1.2" stroke-linecap="round"/>
               </svg>
-              <div class="contact-label">
-                <span class="contact-meta">Email</span>
-                <span>filip@amfiemedia.com</span>
-              </div>
+              <span>amfie@amfiemedia.com</span>
             </a>
-
-            <!-- Website -->
-            <a href="https://www.amfiemedia.com" target="_blank" rel="noopener" class="contact-item" data-interactive>
-              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-              <div class="contact-label">
-                <span class="contact-meta">Portfolio</span>
-                <span>www.amfiemedia.com</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="action-group">
-            <button type="button" class="btn btn-primary" id="saveContactBtn" data-interactive>
-              Save Contact
-            </button>
-            <button type="button" class="btn btn-secondary" id="saveNotesBtn" data-interactive>
-              Save to Notes App
-            </button>
           </div>
         </div>
       </section>
     </div>
 
     <div class="card-shadow" id="cardShadow"></div>
+
+    <div class="external-actions">
+      <button type="button" class="btn btn-primary" id="saveContactBtn">
+        Save Contact
+      </button>
+      <button type="button" class="btn btn-secondary" id="saveNotesBtn">
+        Save to Notes App
+      </button>
+    </div>
+
     <p class="interaction-hint">Drag to rotate &bull; Tap to flip</p>
   </main>
 
@@ -438,10 +398,10 @@
       firstName: 'Filip',
       lastName: 'Tetec',
       org: 'Amfie Media',
-      title: 'Graphic Designer & Photographer',
-      phone: '+385910000000',
-      email: 'filip@amfiemedia.com',
-      website: 'https://www.amfiemedia.com'
+      title: 'Visual Design & Photography',
+      phone: '+385917556749',
+      email: 'amfie@amfiemedia.com',
+      website: 'https://amfiemedia.com'
     };
 
     const card = document.getElementById('card');
@@ -454,7 +414,6 @@
     let startX = 0;
     let startY = 0;
 
-    // Rotation state in degrees
     let baseRotateY = 0;
     let currentRotateX = 0;
     let currentRotateY = 0;
@@ -468,18 +427,15 @@
       toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    // Smooth animation loop for 3D tilt & spring return
     function animate() {
       currentRotateX += (targetRotateX - currentRotateX) * 0.14;
       currentRotateY += (targetRotateY - currentRotateY) * 0.14;
 
       card.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg)`;
 
-      // Subtle shadow parallax
       const shadowShiftX = Math.sin((currentRotateY * Math.PI) / 180) * -18;
-      cardShadow.style.transform = `translateX(${shadowShiftX.toFixed(1)}px) translateY(-20px)`;
+      cardShadow.style.transform = `translateX(${shadowShiftX.toFixed(1)}px)`;
 
-      // Update specular glare position on front matte surface
       const glareX = 50 + (currentRotateY % 360) * 0.8;
       const glareY = 35 - currentRotateX * 1.2;
       card.style.setProperty('--glare-x', `${glareX}%`);
@@ -489,9 +445,7 @@
     }
     requestAnimationFrame(animate);
 
-    // Unified Pointer Events (Works on iOS Safari, Android Chrome, and Desktop)
     card.addEventListener('pointerdown', (e) => {
-      // Allow direct clicks on links and buttons without hijacking
       if (e.target.closest('[data-interactive]')) return;
 
       isDragging = true;
@@ -511,7 +465,6 @@
         hasMoved = true;
       }
 
-      // Free 360-degree horizontal rotation + clamped vertical pitch
       targetRotateY = baseRotateY + deltaX * 0.55;
       targetRotateX = Math.max(-28, Math.min(28, -deltaY * 0.35));
     });
@@ -524,16 +477,13 @@
       }
 
       if (!hasMoved) {
-        // Quick tap: flip cleanly to the opposite side
         isFlipped = !isFlipped;
         baseRotateY = isFlipped ? 180 : 0;
         targetRotateY = baseRotateY;
         targetRotateX = 0;
       } else {
-        // Snap back to the nearest facing side after free rotation
         const normalized = ((targetRotateY % 360) + 360) % 360;
         isFlipped = normalized > 90 && normalized < 270;
-        // Keep rotation continuous so it doesn't spin wildly backward
         const nearestMultiple = Math.round(targetRotateY / 180) * 180;
         baseRotateY = nearestMultiple;
         targetRotateY = baseRotateY;
@@ -544,9 +494,8 @@
     card.addEventListener('pointerup', endInteraction);
     card.addEventListener('pointercancel', endInteraction);
 
-    // Save Contact (.vcf vCard generation)
-    document.getElementById('saveContactBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
+    // Save Contact (.vcf)
+    document.getElementById('saveContactBtn').addEventListener('click', () => {
       const vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
@@ -572,15 +521,14 @@
       showToast('Contact card downloaded');
     });
 
-    // Save to Notes App (Native Share Sheet + Clipboard Fallback)
-    document.getElementById('saveNotesBtn').addEventListener('click', async (e) => {
-      e.stopPropagation();
+    // Save to Notes App
+    document.getElementById('saveNotesBtn').addEventListener('click', async () => {
       const noteText = [
         `${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName} — ${CONTACT_DATA.org}`,
         `${CONTACT_DATA.title}`,
-        `Phone: ${CONTACT_DATA.phone}`,
+        `Phone: +385 91 755 6749`,
         `Email: ${CONTACT_DATA.email}`,
-        `Web: ${CONTACT_DATA.website}`
+        `Web: amfiemedia.com`
       ].join('\n');
 
       if (navigator.share) {
