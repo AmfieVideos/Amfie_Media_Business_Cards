@@ -26,14 +26,14 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #050505;
+      background-color: #060608;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #ffffff;
       user-select: none;
       -webkit-user-select: none;
     }
 
-.stage {
+    .stage {
       position: relative;
       width: 100%;
       height: 100dvh;
@@ -41,10 +41,10 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      background-color: #09090b;
+      background-color: #060608;
       background-image: 
-        /* Bright studio key-light directly behind the card */
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(28, 28, 32, 0.65) 55%, rgba(5, 5, 6, 0.98) 85%),
+        radial-gradient(ellipse 75% 65% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(6, 6, 8, 0.96) 88%),
+        conic-gradient(from 154deg at 50% -12%, transparent 0deg, rgba(255, 255, 255, 0.08) 16deg, rgba(255, 255, 255, 0.15) 26deg, rgba(255, 255, 255, 0.08) 36deg, transparent 52deg),
         var(--custom-bg-image);
       background-size: cover;
       background-position: center;
@@ -123,7 +123,7 @@
       cursor: grabbing;
     }
 
-.card-face {
+    .card-face {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -134,9 +134,9 @@
       overflow: hidden;
       box-shadow: 
         0 28px 60px -10px rgba(0, 0, 0, 0.95),
-        0 0 40px rgba(255, 255, 255, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 0 0 1px rgba(255, 255, 255, 0.14);
+        0 0 28px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
     }
 
     .card-front {
@@ -175,7 +175,7 @@
       color: #141414;
       padding: clamp(18px, 5vw, 28px) clamp(20px, 5.5vw, 32px);
       box-shadow: 
-        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        0 28px 60px -10px rgba(0, 0, 0, 0.95),
         inset 0 0 0 1px rgba(20, 20, 20, 0.1),
         inset 0 1px 2px rgba(255, 255, 255, 0.95);
     }
@@ -297,12 +297,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .btn:active {
       transform: scale(0.98);
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .btn-primary {
@@ -315,6 +322,10 @@
       background-color: #ffffff;
     }
 
+    .btn-primary .btn-icon {
+      filter: invert(1) brightness(0.15);
+    }
+
     .btn-secondary {
       background-color: rgba(255, 255, 255, 0.05);
       color: #f4f2ed;
@@ -325,6 +336,10 @@
     .btn-secondary:hover {
       background-color: rgba(255, 255, 255, 0.11);
       border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-secondary .btn-icon {
+      filter: invert(1) brightness(0.95);
     }
 
     .interaction-hint {
@@ -497,10 +512,12 @@
 
       <div class="external-actions">
         <button type="button" class="btn btn-primary" id="saveContactBtn">
-          Spremi kontakt
+          <img src="../images/user.png" alt="" class="btn-icon">
+          <span>Spremi kontakt</span>
         </button>
         <button type="button" class="btn btn-secondary" id="saveNotesBtn">
-          Spremi u bilješke
+          <img src="../images/write.png" alt="" class="btn-icon">
+          <span>Spremi u bilješke</span>
         </button>
       </div>
 
@@ -512,7 +529,7 @@
       <p class="copyright-text">&copy; 2026 Amfie Media.</p>
       <div class="social-links">
         <!-- Instagram -->
-        <a href="https://instagram.com/amfiemedia" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+        <a href="https://instagram.com/amfie" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5"/>
             <circle cx="12" cy="12" r="4"/>
@@ -533,13 +550,13 @@
           </svg>
         </a>
         <!-- TikTok -->
-        <a href="https://tiktok.com/@amfiemedia" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+        <a href="https://tiktok.com/@therealamfie" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
           </svg>
         </a>
         <!-- YouTube -->
-        <a href="https://youtube.com/@amfiemedia" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+        <a href="https://youtube.com/@amfiee" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48L15.5 11.75l-5.75 3.27z"/>
           </svg>
