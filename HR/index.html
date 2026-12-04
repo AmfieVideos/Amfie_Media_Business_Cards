@@ -51,6 +51,25 @@
       padding: 20px 24px 18px;
     }
 
+    .camera-flash {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .camera-flash.flash-active {
+      animation: shutterFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shutterFlash {
+      0% { opacity: 0.98; }
+      18% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
     .top-header {
       width: 100%;
       max-width: 1120px;
@@ -78,23 +97,11 @@
       opacity: 0.82;
     }
 
-    .brand-camera-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background-color: #f4f4f5;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .brand-camera-img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
       flex-shrink: 0;
-    }
-
-    .brand-camera-badge svg {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: #09090b;
-      stroke-width: 2.2;
     }
 
     .center-stage {
@@ -137,6 +144,7 @@
         0 0 28px rgba(255, 255, 255, 0.03),
         inset 0 1px 0 rgba(255, 255, 255, 0.2),
         0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
     }
 
     .card-front {
@@ -265,6 +273,87 @@
       width: clamp(19px, 4.8vw, 23px);
       height: clamp(21px, 5.2vw, 25px);
       flex-shrink: 0;
+    }
+
+    /* =========================================
+       USKRSNO JAJE #1: 24-KARATNO ZLATNO VIP IZDANJE
+       ========================================= */
+    .card-wrapper.vip-gold .card-face {
+      box-shadow: 
+        0 28px 60px -10px rgba(0, 0, 0, 0.95),
+        0 0 38px rgba(212, 175, 55, 0.24),
+        inset 0 1px 1px rgba(255, 250, 224, 0.85),
+        0 0 0 1px rgba(246, 226, 122, 0.55);
+    }
+
+    .card-wrapper.vip-gold .card-front,
+    .card-wrapper.vip-gold .card-back {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(
+          135deg,
+          #b38728 0%,
+          #fbf5b7 22%,
+          #d4af37 46%,
+          #aa771c 68%,
+          #f9e29c 86%,
+          #b38728 100%
+        );
+      color: #0b0b0b;
+    }
+
+    .card-wrapper.vip-gold .card-front::after,
+    .card-wrapper.vip-gold .card-back::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(255, 252, 230, 0.55) 0%,
+        rgba(255, 236, 153, 0.18) 38%,
+        transparent 72%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-wrapper.vip-gold .signature-logo {
+      mix-blend-mode: multiply;
+      filter: contrast(1.15);
+    }
+
+    .card-wrapper.vip-gold .paper-texture {
+      opacity: 0.22;
+    }
+
+    .card-wrapper.vip-gold .qr-box {
+      display: none;
+    }
+
+    .card-wrapper.vip-gold .person-name {
+      color: #090909;
+      text-shadow: 0 1px 0 rgba(255, 248, 214, 0.65);
+    }
+
+    .card-wrapper.vip-gold .person-role {
+      color: #1c1708;
+      font-weight: 600;
+    }
+
+    .card-wrapper.vip-gold .contact-item {
+      color: #0b0b0b;
+      font-weight: 600;
+    }
+
+    .card-wrapper.vip-gold .contact-item:hover,
+    .card-wrapper.vip-gold .contact-item:active {
+      background-color: rgba(0, 0, 0, 0.08);
     }
 
     .card-shadow {
@@ -435,17 +524,14 @@
   </style>
 </head>
 <body>
+  <div class="camera-flash" id="cameraFlash"></div>
+
   <main class="stage">
     <!-- GORNJE ZAGLAVLJE -->
     <header class="top-header">
       <a href="https://amfiemedia.com" target="_blank" rel="noopener" class="brand-link">
         <span>Amfie</span>
-        <span class="brand-camera-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="5" width="20" height="14" rx="3"/>
-            <circle cx="12" cy="12" r="3.5"/>
-          </svg>
-        </span>
+        <img src="../images/Camera.webp" alt="" class="brand-camera-img">
         <span>Media</span>
       </a>
     </header>
@@ -453,12 +539,12 @@
     <!-- SREDIŠNJA 3D KARTICA -->
     <div class="center-stage">
       <div class="card-wrapper" id="card">
-        <!-- PREDNJA STRANA: GLATKA MAT CRNA S POTPISOM -->
+        <!-- PREDNJA STRANA: GLATKA MAT CRNA (ILI 24K ZLATNA VIP) S POTPISOM -->
         <section class="card-face card-front">
-          <img src="../images/Amfie%20Logo%20White.png" alt="Amfie Logo" class="signature-logo">
+          <img src="../images/Amfie%20Logo%20White.png" alt="Amfie Logo" class="signature-logo" id="frontLogo">
         </section>
 
-        <!-- STRAŽNJA STRANA: DEBELI TEKSTURIRANI PAPIR -->
+        <!-- STRAŽNJA STRANA: DEBELI TEKSTURIRANI PAPIR (ILI 24K ZLATNA VIP) -->
         <section class="card-face card-back">
           <div class="paper-texture"></div>
           <div class="paper-content">
@@ -580,6 +666,8 @@
     const card = document.getElementById('card');
     const cardShadow = document.getElementById('cardShadow');
     const toast = document.getElementById('toast');
+    const cameraFlash = document.getElementById('cameraFlash');
+    const frontLogo = document.getElementById('frontLogo');
 
     let isFlipped = false;
     let isDragging = false;
@@ -592,6 +680,62 @@
     let currentRotateY = 0;
     let targetRotateX = 0;
     let targetRotateY = 0;
+
+    // Uskrsno jaje #1: Brzi klik (5x) bljesak fotoaparata + 24K Zlatno VIP izdanje
+    let rapidTapCount = 0;
+    let lastTapTime = 0;
+    let isVipGold = false;
+
+    function playShutterSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const bufferSize = ctx.sampleRate * 0.065;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = i < bufferSize * 0.35
+            ? Math.exp(-i / (ctx.sampleRate * 0.008))
+            : Math.exp(-(i - bufferSize * 0.35) / (ctx.sampleRate * 0.012)) * 0.8;
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        filter.Q.value = 1.2;
+
+        noise.connect(filter);
+        filter.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function triggerVipGoldEasterEgg() {
+      isVipGold = !isVipGold;
+
+      cameraFlash.classList.remove('flash-active');
+      void cameraFlash.offsetWidth;
+      cameraFlash.classList.add('flash-active');
+      playShutterSound();
+
+      if (navigator.vibrate) {
+        navigator.vibrate([25, 40, 35]);
+      }
+
+      if (isVipGold) {
+        card.classList.add('vip-gold');
+        frontLogo.src = '../images/Amfie%20Logo%20Black.png';
+        showToast('24K Zlatno VIP izdanje otključano');
+      } else {
+        card.classList.remove('vip-gold');
+        frontLogo.src = '../images/Amfie%20Logo%20White.png';
+        showToast('Standardno izdanje vraćeno');
+      }
+    }
 
     // Stanje žiroskopa na mobitelu (Modern Sensor API + DeviceOrientation Fallback)
     let gyroX = 0;
@@ -720,11 +864,25 @@
       }
 
       if (!hasMoved) {
-        isFlipped = !isFlipped;
-        baseRotateY = isFlipped ? 180 : 0;
-        targetRotateY = baseRotateY;
-        targetRotateX = 0;
+        const now = Date.now();
+        if (now - lastTapTime < 450) {
+          rapidTapCount += 1;
+        } else {
+          rapidTapCount = 1;
+        }
+        lastTapTime = now;
+
+        if (rapidTapCount >= 5) {
+          rapidTapCount = 0;
+          triggerVipGoldEasterEgg();
+        } else {
+          isFlipped = !isFlipped;
+          baseRotateY = isFlipped ? 180 : 0;
+          targetRotateY = baseRotateY;
+          targetRotateX = 0;
+        }
       } else {
+        rapidTapCount = 0;
         const normalized = ((targetRotateY % 360) + 360) % 360;
         isFlipped = normalized > 90 && normalized < 270;
         const nearestMultiple = Math.round(targetRotateY / 180) * 180;
