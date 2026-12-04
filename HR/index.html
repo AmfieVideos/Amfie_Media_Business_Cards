@@ -49,6 +49,43 @@
       background-size: cover;
       background-position: center;
       padding: 20px 24px 18px;
+      transition: background-color 0.6s ease;
+    }
+
+    /* =========================================
+       USKRSNO JAJE #3: NOĆNI RAD U TAMNOJ KOMORI
+       ========================================= */
+    body.darkroom-mode .stage {
+      background-color: #090304;
+      background-image: 
+        radial-gradient(ellipse 78% 68% at 50% 0%, rgba(220, 38, 38, 0.24) 0%, rgba(153, 27, 27, 0.09) 48%, rgba(9, 3, 4, 0.97) 88%),
+        conic-gradient(from 154deg at 50% -12%, transparent 0deg, rgba(220, 38, 38, 0.12) 16deg, rgba(239, 68, 68, 0.22) 26deg, rgba(220, 38, 38, 0.12) 36deg, transparent 52deg),
+        var(--custom-bg-image);
+    }
+
+    body.darkroom-mode .card-face {
+      box-shadow: 
+        0 28px 60px -10px rgba(0, 0, 0, 0.96),
+        0 0 36px rgba(220, 38, 38, 0.16),
+        inset 0 1px 0 rgba(254, 202, 202, 0.25),
+        0 0 0 1px rgba(239, 68, 68, 0.22);
+    }
+
+    body.darkroom-mode .card-front::after {
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(239, 68, 68, 0.16) 0%,
+        rgba(185, 28, 28, 0.04) 45%,
+        transparent 75%
+      );
+    }
+
+    body.darkroom-mode .interaction-hint {
+      color: rgba(252, 165, 165, 0.55);
+    }
+
+    body.darkroom-mode .btn-secondary {
+      border-color: rgba(239, 68, 68, 0.28);
     }
 
     .camera-flash {
@@ -476,6 +513,7 @@
       color: rgba(255, 255, 255, 0.36);
       text-align: center;
       pointer-events: none;
+      transition: color 0.4s ease;
     }
 
     .bottom-footer {
@@ -494,6 +532,7 @@
       font-size: 11.5px;
       color: #71717a;
       font-weight: 400;
+      cursor: pointer;
     }
 
     .social-links {
@@ -644,12 +683,12 @@
         </button>
       </div>
 
-      <p class="interaction-hint">Povuci ili nagni &bull; Dodirni za okretanje</p>
+      <p class="interaction-hint" id="interactionHint">Povuci ili nagni &bull; Dodirni za okretanje</p>
     </div>
 
     <!-- DONJE PODNOŽJE -->
     <footer class="bottom-footer">
-      <p class="copyright-text">&copy; 2026 Amfie Media.</p>
+      <p class="copyright-text" id="copyrightTrigger">&copy; 2026 Amfie Media.</p>
       <div class="social-links">
         <!-- Instagram -->
         <a href="https://instagram.com/amfie" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
@@ -706,6 +745,8 @@
     const toast = document.getElementById('toast');
     const cameraFlash = document.getElementById('cameraFlash');
     const frontLogo = document.getElementById('frontLogo');
+    const interactionHint = document.getElementById('interactionHint');
+    const copyrightTrigger = document.getElementById('copyrightTrigger');
 
     let isFlipped = false;
     let isDragging = false;
@@ -729,6 +770,40 @@
 
     // Uskrsno jaje #2: Ekstremna rotacija / brzi trzaj
     let spinUnlocked = false;
+
+    // Uskrsno jaje #3: Noćni rad u tamnoj komori (1:00 - 4:59)
+    let isDarkroomMode = false;
+
+    function applyDarkroomState(active, announce = false) {
+      isDarkroomMode = active;
+      if (isDarkroomMode) {
+        document.body.classList.add('darkroom-mode');
+        interactionHint.innerHTML = 'Noćni rad u studiju &bull; Dodirni za okretanje';
+        if (announce) showToast('Crveno svjetlo tamne komore aktivirano');
+      } else {
+        document.body.classList.remove('darkroom-mode');
+        interactionHint.innerHTML = 'Povuci ili nagni &bull; Dodirni za okretanje';
+        if (announce) showToast('Dnevno studijsko svjetlo vraćeno');
+      }
+    }
+
+    // Automatsko aktiviranje tijekom kasnih noćnih sati (1:00 - 4:59 po lokalnom vremenu)
+    const currentHour = new Date().getHours();
+    if (currentHour >= 1 && currentHour < 5) {
+      applyDarkroomState(true, false);
+    }
+
+    // Dvostruki dodir/klik na tekst autorskih prava u podnožju uključuje/isključuje tamnu komoru
+    let lastFooterTap = 0;
+    copyrightTrigger.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastFooterTap < 450) {
+        applyDarkroomState(!isDarkroomMode, true);
+        lastFooterTap = 0;
+      } else {
+        lastFooterTap = now;
+      }
+    });
 
     function playShutterSound() {
       try {
@@ -798,7 +873,7 @@
       showToast('Offline način otključan — Povratak u stvarnost');
     }
 
-    // Tipkovnički prečaci 'G' (Uskrsno jaje #1) i 'S' (Uskrsno jaje #2) za testiranje na računalu
+    // Tipkovnički prečaci: 'G' (Zlatno VIP), 'S' (Brza rotacija), 'N' (Noćna tamna komora)
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       const key = e.key.toLowerCase();
@@ -806,6 +881,8 @@
         triggerVipGoldEasterEgg();
       } else if (key === 's') {
         triggerOverSpinEasterEgg();
+      } else if (key === 'n') {
+        applyDarkroomState(!isDarkroomMode, true);
       }
     });
 
