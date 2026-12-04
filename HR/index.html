@@ -712,7 +712,9 @@
     let hasMoved = false;
     let startX = 0;
     let startY = 0;
-    let dragStartTime = 0;
+    let lastMoveX = 0;
+    let lastMoveTime = 0;
+    let flickVelocity = 0;
 
     let baseRotateY = 0;
     let currentRotateX = 0;
@@ -909,12 +911,20 @@
       hasMoved = false;
       startX = e.clientX;
       startY = e.clientY;
-      dragStartTime = Date.now();
+      lastMoveX = e.clientX;
+      lastMoveTime = Date.now();
+      flickVelocity = 0;
       card.setPointerCapture(e.pointerId);
     });
 
     card.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
+
+      const now = Date.now();
+      const dt = Math.max(1, now - lastMoveTime);
+      flickVelocity = Math.abs(e.clientX - lastMoveX) / dt; // px po ms
+      lastMoveX = e.clientX;
+      lastMoveTime = now;
 
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
@@ -923,7 +933,7 @@
         hasMoved = true;
       }
 
-      targetRotateY = baseRotateY + deltaX * 1.8;
+      targetRotateY = baseRotateY + deltaX * 2.2;
       targetRotateX = Math.max(-28, Math.min(28, -deltaY * 0.35));
     });
 
@@ -955,10 +965,9 @@
       } else {
         rapidTapCount = 0;
         const spinDelta = Math.abs(targetRotateY - baseRotateY);
-        const swipeDuration = Math.max(1, Date.now() - dragStartTime);
-        const isFastFlick = spinDelta >= 540 && swipeDuration < 350;
+        const isFastFlick = flickVelocity > 1.1 && spinDelta >= 220;
 
-        if (spinDelta >= 720 || isFastFlick) {
+        if (spinDelta >= 540 || isFastFlick) {
           triggerOverSpinEasterEgg();
         } else {
           const normalized = ((targetRotateY % 360) + 360) % 360;
