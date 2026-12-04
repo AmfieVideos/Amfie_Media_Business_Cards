@@ -608,7 +608,7 @@
     let targetRotateX = 0;
     let targetRotateY = 0;
 
-    // Phone Gyroscope State
+    // Phone Gyroscope State (Modern Sensor API + DeviceOrientation Fallback)
     let gyroX = 0;
     let gyroY = 0;
     let baseBeta = null;
@@ -623,8 +623,34 @@
       const deltaBeta = event.beta - baseBeta;
       const deltaGamma = event.gamma - baseGamma;
 
-      gyroX = Math.max(-18, Math.min(18, -deltaBeta * 0.45));
-      gyroY = Math.max(-22, Math.min(22, deltaGamma * 0.55));
+      gyroX = Math.max(-25, Math.min(25, -deltaBeta * 1.1));
+      gyroY = Math.max(-30, Math.min(30, deltaGamma * 1.2));
+    }
+
+    function startSensorStream() {
+      if ('RelativeOrientationSensor' in window) {
+        try {
+          const sensor = new RelativeOrientationSensor({ frequency: 60 });
+          sensor.addEventListener('reading', () => {
+            const [x, y, z, w] = sensor.quaternion;
+            const sinp = 2 * (w * x - y * z);
+            const pitch = Math.abs(sinp) >= 1 ? Math.sign(sinp) * 90 : Math.asin(sinp) * (180 / Math.PI);
+            const roll = Math.atan2(2 * (w * y + x * z), 1 - 2 * (x * x + y * y)) * (180 / Math.PI);
+
+            if (baseBeta === null) baseBeta = pitch;
+            if (baseGamma === null) baseGamma = roll;
+
+            gyroX = Math.max(-25, Math.min(25, -(pitch - baseBeta) * 1.1));
+            gyroY = Math.max(-30, Math.min(30, (roll - baseGamma) * 1.2));
+          });
+          sensor.addEventListener('error', () => {
+            window.addEventListener('deviceorientation', handleOrientation);
+          });
+          sensor.start();
+          return;
+        } catch (e) {}
+      }
+      window.addEventListener('deviceorientation', handleOrientation);
     }
 
     function enableGyro() {
@@ -634,17 +660,17 @@
           .then((state) => {
             if (state === 'granted') {
               gyroEnabled = true;
-              window.addEventListener('deviceorientation', handleOrientation);
+              startSensorStream();
             }
           })
           .catch(() => {});
-      } else if (typeof DeviceOrientationEvent !== 'undefined') {
+      } else {
         gyroEnabled = true;
-        window.addEventListener('deviceorientation', handleOrientation);
+        startSensorStream();
       }
     }
 
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    if (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') {
       enableGyro();
     }
 
