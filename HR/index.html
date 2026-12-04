@@ -228,10 +228,12 @@
       flex-shrink: 0;
     }
 
-    .qr-box svg {
+    .qr-box img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: block;
+      mix-blend-mode: multiply;
     }
 
     .contact-list {
@@ -465,11 +467,8 @@
                 <h1 class="person-name">Filip Tetec</h1>
                 <p class="person-role">Vizualni dizajn &amp; fotografija</p>
               </div>
-              <div class="qr-box" aria-label="QR kod za amfiemedia.com">
-                <svg viewBox="0 0 25 25" fill="#141414" shape-rendering="crispEdges">
-                  <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM18,0h7v7h-7zM19,1v5h5v-5zM20,2h3v3h-3zM0,18h7v7h-7zM1,19v5h5v-5zM2,20h3v3h-3z"/>
-                  <path d="M9,0h2v2h-2zM13,0h3v1h-3zM10,3h4v2h-4zM8,5h2v3h-2zM12,6h3v2h-3zM16,4h1v4h-1zM0,9h3v2h-3zM5,8h2v3h-2zM9,9h3v3h-3zM14,9h2v2h-2zM18,9h4v2h-4zM23,8h2v4h-2zM1,12h4v2h-4zM7,13h3v3h-3zM12,13h4v2h-4zM18,13h2v3h-2zM21,14h4v2h-4zM0,15h3v2h-3zM5,15h1v2h-1zM9,17h3v2h-3zM14,16h3v3h-3zM19,17h2v2h-2zM22,18h3v2h-3zM8,20h2v3h-2zM11,21h4v2h-4zM16,20h2v5h-2zM19,21h3v2h-3zM23,22h2v3h-2zM9,24h5v1h-5z"/>
-                </svg>
+              <div class="qr-box">
+                <img src="../images/qr.png" alt="Skeniraj QR kod">
               </div>
             </div>
 
@@ -521,7 +520,7 @@
         </button>
       </div>
 
-      <p class="interaction-hint">Povuci za rotaciju &bull; Dodirni za okretanje</p>
+      <p class="interaction-hint">Povuci ili nagni &bull; Dodirni za okretanje</p>
     </div>
 
     <!-- DONJE PODNOŽJE -->
@@ -594,6 +593,46 @@
     let targetRotateX = 0;
     let targetRotateY = 0;
 
+    // Stanje žiroskopa na mobitelu
+    let gyroX = 0;
+    let gyroY = 0;
+    let baseBeta = null;
+    let baseGamma = null;
+    let gyroEnabled = false;
+
+    function handleOrientation(event) {
+      if (event.beta === null || event.gamma === null) return;
+      if (baseBeta === null) baseBeta = event.beta;
+      if (baseGamma === null) baseGamma = event.gamma;
+
+      const deltaBeta = event.beta - baseBeta;
+      const deltaGamma = event.gamma - baseGamma;
+
+      gyroX = Math.max(-18, Math.min(18, -deltaBeta * 0.45));
+      gyroY = Math.max(-22, Math.min(22, deltaGamma * 0.55));
+    }
+
+    function enableGyro() {
+      if (gyroEnabled) return;
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission()
+          .then((state) => {
+            if (state === 'granted') {
+              gyroEnabled = true;
+              window.addEventListener('deviceorientation', handleOrientation);
+            }
+          })
+          .catch(() => {});
+      } else if (typeof DeviceOrientationEvent !== 'undefined') {
+        gyroEnabled = true;
+        window.addEventListener('deviceorientation', handleOrientation);
+      }
+    }
+
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      enableGyro();
+    }
+
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add('show');
@@ -602,8 +641,11 @@
     }
 
     function animate() {
-      currentRotateX += (targetRotateX - currentRotateX) * 0.14;
-      currentRotateY += (targetRotateY - currentRotateY) * 0.14;
+      const activeTargetX = isDragging ? targetRotateX : targetRotateX + gyroX;
+      const activeTargetY = isDragging ? targetRotateY : targetRotateY + gyroY;
+
+      currentRotateX += (activeTargetX - currentRotateX) * 0.14;
+      currentRotateY += (activeTargetY - currentRotateY) * 0.14;
 
       card.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg)`;
 
@@ -620,6 +662,7 @@
     requestAnimationFrame(animate);
 
     card.addEventListener('pointerdown', (e) => {
+      enableGyro();
       if (e.target.closest('[data-interactive]')) return;
 
       isDragging = true;
@@ -669,6 +712,7 @@
     card.addEventListener('pointercancel', endInteraction);
 
     document.getElementById('saveContactBtn').addEventListener('click', () => {
+      enableGyro();
       const vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
@@ -695,6 +739,7 @@
     });
 
     document.getElementById('saveNotesBtn').addEventListener('click', async () => {
+      enableGyro();
       const noteText = [
         `${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName} — ${CONTACT_DATA.org}`,
         `${CONTACT_DATA.title}`,
