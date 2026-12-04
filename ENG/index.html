@@ -570,7 +570,7 @@
                 <p class="person-role">Visual Design &amp; Photography</p>
               </div>
               <div class="qr-box">
-                <img src="../images/QR.png" alt="Scan QR Code">
+                <img src="../images/qr.png" alt="Scan QR Code">
               </div>
             </div>
 
@@ -697,7 +697,7 @@
     let targetRotateX = 0;
     let targetRotateY = 0;
 
-    // Easter Egg #1: Rapid 5-Tap Camera Shutter + 24K Gold Foil VIP Mode
+    // Easter Egg #1: Rapid 5-Tap/Click Camera Shutter + 24K Gold Foil VIP Mode
     let rapidTapCount = 0;
     let lastTapTime = 0;
     let isVipGold = false;
@@ -711,7 +711,6 @@
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          // Two-curtain mechanical shutter envelope
           const env = i < bufferSize * 0.35
             ? Math.exp(-i / (ctx.sampleRate * 0.008))
             : Math.exp(-(i - bufferSize * 0.35) / (ctx.sampleRate * 0.012)) * 0.8;
@@ -734,7 +733,6 @@
     function triggerVipGoldEasterEgg() {
       isVipGold = !isVipGold;
 
-      // Trigger camera flash & shutter click
       cameraFlash.classList.remove('flash-active');
       void cameraFlash.offsetWidth;
       cameraFlash.classList.add('flash-active');
@@ -754,6 +752,13 @@
         showToast('Standard Edition Restored');
       }
     }
+
+    // Keyboard shortcut 'G' for desktop PC testing
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'g' && !e.repeat) {
+        triggerVipGoldEasterEgg();
+      }
+    });
 
     // Phone Gyroscope State (Modern Sensor API + DeviceOrientation Fallback)
     let gyroX = 0;
@@ -866,7 +871,8 @@
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
 
-      if (Math.hypot(deltaX, deltaY) > 6) {
+      // 12px threshold prevents micro-movements during rapid PC mouse clicks from cancelling the tap
+      if (Math.hypot(deltaX, deltaY) > 12) {
         hasMoved = true;
       }
 
@@ -883,7 +889,8 @@
 
       if (!hasMoved) {
         const now = Date.now();
-        if (now - lastTapTime < 450) {
+        // 700ms window accommodates standard desktop mouse clicking speed
+        if (now - lastTapTime < 700) {
           rapidTapCount += 1;
         } else {
           rapidTapCount = 1;

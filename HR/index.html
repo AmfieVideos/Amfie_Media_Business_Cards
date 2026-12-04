@@ -554,7 +554,7 @@
                 <p class="person-role">Vizualni dizajn &amp; fotografija</p>
               </div>
               <div class="qr-box">
-                <img src="../images/QR.png" alt="Skeniraj QR kod">
+                <img src="../images/qr.png" alt="Skeniraj QR kod">
               </div>
             </div>
 
@@ -737,6 +737,13 @@
       }
     }
 
+    // Tipkovnički prečac 'G' za brzo testiranje na računalu
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'g' && !e.repeat) {
+        triggerVipGoldEasterEgg();
+      }
+    });
+
     // Stanje žiroskopa na mobitelu (Modern Sensor API + DeviceOrientation Fallback)
     let gyroX = 0;
     let gyroY = 0;
@@ -848,7 +855,7 @@
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
 
-      if (Math.hypot(deltaX, deltaY) > 6) {
+      if (Math.hypot(deltaX, deltaY) > 12) {
         hasMoved = true;
       }
 
@@ -865,7 +872,7 @@
 
       if (!hasMoved) {
         const now = Date.now();
-        if (now - lastTapTime < 450) {
+        if (now - lastTapTime < 700) {
           rapidTapCount += 1;
         } else {
           rapidTapCount = 1;
