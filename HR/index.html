@@ -117,16 +117,20 @@
       z-index: 5;
     }
 
-    .brand-link {
+    .brand-bar {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      text-decoration: none;
       color: #f4f4f5;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.04em;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: inherit;
       transition: opacity 0.2s ease;
     }
 
@@ -134,11 +138,144 @@
       opacity: 0.82;
     }
 
+    .brand-camera-trigger {
+      background: none;
+      border: none;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .brand-camera-trigger:hover {
+      transform: scale(1.1);
+    }
+
+    .brand-camera-trigger:active {
+      transform: scale(0.94);
+    }
+
     .brand-camera-img {
       width: 24px;
       height: 24px;
       object-fit: contain;
       flex-shrink: 0;
+      display: block;
+    }
+
+    /* =========================================
+       USKRSNO JAJE #4: TRAŽILO FOTOAPARATA HUD
+       ========================================= */
+    .viewfinder-hud {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(94vw, 510px);
+      height: calc(var(--card-height) + 86px);
+      transform: translate(-50%, -62%) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.viewfinder-active .viewfinder-hud {
+      opacity: 1;
+      transform: translate(-50%, -62%) scale(1);
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-style: solid;
+    }
+
+    .vf-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+    .vf-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+    .vf-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+    .vf-crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%);
+    }
+
+    .vf-crosshair::before,
+    .vf-crosshair::after {
+      content: '';
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .vf-crosshair::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+    }
+
+    .vf-crosshair::after {
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%;
+    }
+
+    .vf-top-meta,
+    .vf-bottom-meta {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.72);
+      text-transform: uppercase;
+    }
+
+    .vf-top-meta { top: 4px; }
+    .vf-bottom-meta { bottom: 4px; }
+
+    .vf-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .vf-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #ef4444;
+      animation: recBlink 1.2s infinite ease-in-out;
+    }
+
+    @keyframes recBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    body.darkroom-mode .vf-corner {
+      border-color: rgba(248, 113, 113, 0.75);
+    }
+
+    body.darkroom-mode .vf-top-meta,
+    body.darkroom-mode .vf-bottom-meta {
+      color: rgba(254, 202, 202, 0.78);
     }
 
     .center-stage {
@@ -600,14 +737,33 @@
 <body>
   <div class="camera-flash" id="cameraFlash"></div>
 
+  <!-- USKRSNO JAJE #4: TRAŽILO FOTOAPARATA HUD -->
+  <div class="viewfinder-hud" aria-hidden="true">
+    <div class="vf-corner vf-tl"></div>
+    <div class="vf-corner vf-tr"></div>
+    <div class="vf-corner vf-bl"></div>
+    <div class="vf-corner vf-br"></div>
+    <div class="vf-crosshair"></div>
+    <div class="vf-top-meta">
+      <span class="vf-rec"><span class="vf-rec-dot"></span>REC</span>
+      <span>RAW 14-BIT</span>
+    </div>
+    <div class="vf-bottom-meta">
+      <span>50MM &bull; F/1.4</span>
+      <span>1/125S &bull; ISO 800</span>
+    </div>
+  </div>
+
   <main class="stage">
     <!-- GORNJE ZAGLAVLJE -->
     <header class="top-header">
-      <a href="https://amfiemedia.com" target="_blank" rel="noopener" class="brand-link">
-        <span>Amfie</span>
-        <img src="../images/Camera.webp" alt="" class="brand-camera-img">
-        <span>Media</span>
-      </a>
+      <div class="brand-bar">
+        <a href="https://amfiemedia.com" target="_blank" rel="noopener" class="brand-link">Amfie</a>
+        <button type="button" class="brand-camera-trigger" id="cameraHudTrigger" aria-label="Prikaži tražilo">
+          <img src="../images/Camera.webp" alt="" class="brand-camera-img">
+        </button>
+        <a href="https://amfiemedia.com" target="_blank" rel="noopener" class="brand-link">Media</a>
+      </div>
     </header>
 
     <!-- SREDIŠNJA 3D KARTICA -->
@@ -747,6 +903,7 @@
     const frontLogo = document.getElementById('frontLogo');
     const interactionHint = document.getElementById('interactionHint');
     const copyrightTrigger = document.getElementById('copyrightTrigger');
+    const cameraHudTrigger = document.getElementById('cameraHudTrigger');
 
     let isFlipped = false;
     let isDragging = false;
@@ -773,6 +930,24 @@
 
     // Uskrsno jaje #3: Noćni rad u tamnoj komori (1:00 - 4:59)
     let isDarkroomMode = false;
+
+    // Uskrsno jaje #4: Tražilo fotoaparata HUD
+    let isViewfinderActive = false;
+
+    function toggleViewfinder() {
+      isViewfinderActive = !isViewfinderActive;
+      document.body.classList.toggle('viewfinder-active', isViewfinderActive);
+      if (navigator.vibrate) {
+        navigator.vibrate(15);
+      }
+      showToast(isViewfinderActive ? 'Tražilo fotoaparata aktivno' : 'Tražilo isključeno');
+    }
+
+    cameraHudTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleViewfinder();
+    });
 
     function applyDarkroomState(active, announce = false) {
       isDarkroomMode = active;
@@ -873,7 +1048,7 @@
       showToast('Offline način otključan — Povratak u stvarnost');
     }
 
-    // Tipkovnički prečaci: 'G' (Zlatno VIP), 'S' (Brza rotacija), 'N' (Noćna tamna komora)
+    // Tipkovnički prečaci: 'G' (Zlatno VIP), 'S' (Brza rotacija), 'N' (Noćna tamna komora), 'V' (Tražilo)
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       const key = e.key.toLowerCase();
@@ -883,6 +1058,8 @@
         triggerOverSpinEasterEgg();
       } else if (key === 'n') {
         applyDarkroomState(!isDarkroomMode, true);
+      } else if (key === 'v') {
+        toggleViewfinder();
       }
     });
 
@@ -999,7 +1176,7 @@
 
       const now = Date.now();
       const dt = Math.max(1, now - lastMoveTime);
-      flickVelocity = Math.abs(e.clientX - lastMoveX) / dt; // px po ms
+      flickVelocity = Math.abs(e.clientX - lastMoveX) / dt;
       lastMoveX = e.clientX;
       lastMoveTime = now;
 
@@ -1060,6 +1237,7 @@
     card.addEventListener('pointerup', endInteraction);
     card.addEventListener('pointercancel', endInteraction);
 
+    // Save Contact (.vcf)
     document.getElementById('saveContactBtn').addEventListener('click', () => {
       enableGyro();
       const vcard = [
@@ -1084,16 +1262,17 @@
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast('Kontakt je preuzet');
+      showToast('Contact card downloaded');
     });
 
+    // Save to Notes App
     document.getElementById('saveNotesBtn').addEventListener('click', async () => {
       enableGyro();
       const noteText = [
         `${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName} — ${CONTACT_DATA.org}`,
         `${CONTACT_DATA.title}`,
-        `Telefon: +385 91 755 6749`,
-        `E-pošta: ${CONTACT_DATA.email}`,
+        `Phone: +385 91 755 6749`,
+        `Email: ${CONTACT_DATA.email}`,
         `Web: amfiemedia.com`
       ].join('\n');
 
@@ -1111,9 +1290,9 @@
 
       try {
         await navigator.clipboard.writeText(noteText);
-        showToast('Podaci kopirani — zalijepite u aplikaciju Bilješke');
+        showToast('Details copied — paste into your Notes app');
       } catch {
-        showToast('Automatsko kopiranje nije uspjelo');
+        showToast('Unable to copy automatically');
       }
     });
   </script>
