@@ -605,7 +605,7 @@
                 <p class="person-role">Visual Design &amp; Photography</p>
               </div>
               <div class="qr-box">
-                <img src="../images/qr.png" alt="Scan QR Code">
+                <img src="../images/QR.png" alt="Scan QR Code">
               </div>
             </div>
 
@@ -728,6 +728,7 @@
     let hasMoved = false;
     let startX = 0;
     let startY = 0;
+    let dragStartTime = 0;
 
     let baseRotateY = 0;
     let currentRotateX = 0;
@@ -740,7 +741,7 @@
     let lastTapTime = 0;
     let isVipGold = false;
 
-    // Easter Egg #2: Extreme Spin (3+ full rotations) Unlock
+    // Easter Egg #2: Extreme Spin / Fast Flick Unlock
     let spinUnlocked = false;
 
     function playShutterSound() {
@@ -925,6 +926,7 @@
       hasMoved = false;
       startX = e.clientX;
       startY = e.clientY;
+      dragStartTime = Date.now();
       card.setPointerCapture(e.pointerId);
     });
 
@@ -938,8 +940,7 @@
         hasMoved = true;
       }
 
-      // Amplified spin multiplier (1.35) makes 3 full 360° rotations achievable in one hard swipe
-      targetRotateY = baseRotateY + deltaX * 1.35;
+      targetRotateY = baseRotateY + deltaX * 1.8;
       targetRotateX = Math.max(-28, Math.min(28, -deltaY * 0.35));
     });
 
@@ -971,9 +972,10 @@
       } else {
         rapidTapCount = 0;
         const spinDelta = Math.abs(targetRotateY - baseRotateY);
+        const swipeDuration = Math.max(1, Date.now() - dragStartTime);
+        const isFastFlick = spinDelta >= 540 && swipeDuration < 350;
 
-        // Check for Easter Egg #2: 3 or more full 360° spins (1080 degrees) in a single swipe
-        if (spinDelta >= 1080) {
+        if (spinDelta >= 720 || isFastFlick) {
           triggerOverSpinEasterEgg();
         } else {
           const normalized = ((targetRotateY % 360) + 360) % 360;

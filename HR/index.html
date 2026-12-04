@@ -589,7 +589,7 @@
                 <p class="person-role">Vizualni dizajn &amp; fotografija</p>
               </div>
               <div class="qr-box">
-                <img src="../images/qr.png" alt="Skeniraj QR kod">
+                <img src="../images/QR.png" alt="Skeniraj QR kod">
               </div>
             </div>
 
@@ -712,6 +712,7 @@
     let hasMoved = false;
     let startX = 0;
     let startY = 0;
+    let dragStartTime = 0;
 
     let baseRotateY = 0;
     let currentRotateX = 0;
@@ -724,7 +725,7 @@
     let lastTapTime = 0;
     let isVipGold = false;
 
-    // Uskrsno jaje #2: Ekstremna rotacija (3+ puna okretaja)
+    // Uskrsno jaje #2: Ekstremna rotacija / brzi trzaj
     let spinUnlocked = false;
 
     function playShutterSound() {
@@ -908,6 +909,7 @@
       hasMoved = false;
       startX = e.clientX;
       startY = e.clientY;
+      dragStartTime = Date.now();
       card.setPointerCapture(e.pointerId);
     });
 
@@ -921,7 +923,7 @@
         hasMoved = true;
       }
 
-      targetRotateY = baseRotateY + deltaX * 1.35;
+      targetRotateY = baseRotateY + deltaX * 1.8;
       targetRotateX = Math.max(-28, Math.min(28, -deltaY * 0.35));
     });
 
@@ -953,8 +955,10 @@
       } else {
         rapidTapCount = 0;
         const spinDelta = Math.abs(targetRotateY - baseRotateY);
+        const swipeDuration = Math.max(1, Date.now() - dragStartTime);
+        const isFastFlick = spinDelta >= 540 && swipeDuration < 350;
 
-        if (spinDelta >= 1080) {
+        if (spinDelta >= 720 || isFastFlick) {
           triggerOverSpinEasterEgg();
         } else {
           const normalized = ((targetRotateY % 360) + 360) % 360;
